@@ -1,0 +1,28 @@
+---
+import { getEntry } from "astro:content";
+import Heart from "./Heart.astro";
+import { cardFacts, money, photoSrc, type Home } from "../lib/search.ts";
+
+interface Props {
+	home: Home;
+	saved: boolean;
+}
+
+// A home on the home page: its photo with the heart, the rent, the street and area, and its facts.
+const { home, saved } = Astro.props;
+const [area, photo] = await Promise.all([getEntry(home.data.area), getEntry(home.data.photo)]);
+const where = `${home.data.title}, ${area.data.name}`;
+---
+
+<article id={`home-${home.id}`} class="card lift-card reveal relative overflow-hidden rounded-card">
+	<div class="pic relative aspect-4/3 overflow-hidden">
+		<img class="block size-full object-cover" src={photoSrc(photo.data.src, 900)} width="900" height="675" loading="lazy" alt={photo.data.alt} />
+		{home.data.badge && <span class="absolute top-3 left-3 rounded-pill bg-secondary-600 px-2.5 py-1 text-label font-extrabold text-white dark:bg-secondary-400 dark:text-neutral-950">{home.data.badge}</span>}
+		<Heart home={home.id} title={home.data.title} saved={saved} look="photo" fragment={`home-${home.id}`} />
+	</div>
+	<div class="px-4.5 pt-4 pb-4.5">
+		<p class="text-price font-extrabold">{money(home.data.rent)} <small class="text-small font-semibold text-neutral-600 dark:text-neutral-400">pcm</small></p>
+		<h3 class="mt-1 font-semibold"><a class="after:absolute after:inset-0" href={`/homes/${home.id}`}>{where}</a></h3>
+		<p class="mt-2.5 flex gap-3.5 text-small text-neutral-600 dark:text-neutral-400">{cardFacts(home).map((fact) => <span>{fact}</span>)}</p>
+	</div>
+</article>

@@ -1,0 +1,91 @@
+---
+import { getEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import DrawnMap from "../components/DrawnMap.astro";
+import Footer from "../components/Footer.astro";
+import ResultCard from "../components/ResultCard.astro";
+import { allAreas, allHomes, chips, describe, matches, readQuery, searchHref, sortHomes, sorts } from "../lib/search.ts";
+import { shortlistOf } from "../lib/visit.ts";
+
+// The results, rendered on the server for each request from the query string alone.
+const site = (await getEntry("site", "keyring"))!.data;
+const [homes, areas, saved] = await Promise.all([allHomes(), allAreas(), shortlistOf(Astro)]);
+const query = readQuery(Astro.url.searchParams, areas);
+
+// A search the form sent with empty choices, or in another order, is shown at its one tidy address.
+const tidy = searchHref(query, { ask: query.ask });
+if (`${Astro.url.pathname}${Astro.url.search}` !== tidy) return Astro.redirect(tidy, 302);
+
+const results = sortHomes(homes.filter((home) => matches(home, query)), query.sort);
+const area = areas.find((a) => a.id === query.area);
+const view = area?.data.view ?? [0, 0, 1600, 1400];
+const title = describe(query, areas, site.city);
+const active = results.some((home) => home.id === query.ask) ? query.ask : undefined;
+---
+
+<Layout title={title} app bodyClass="flex flex-col md:h-screen">
+	<div slot="filters" class="flex flex-wrap items-center gap-2.5 border-t border-neutral-200 px-6 py-3 dark:border-neutral-800 max-md:px-3.5 max-md:py-2.5">
+		<nav class="flex flex-wrap gap-2.5" aria-label="Filters">
+			{
+				chips(query, areas).map((chip) => (
+					<a class="chip" href={chip.href} data-on={chip.on ? "" : undefined} aria-label={`${chip.on ? "Remove the filter" : "Add the filter"} ${chip.label}`}>
+						{chip.label}
+						{chip.on && (
+							<span class="ms-1 text-neutral-600 dark:text-neutral-400" aria-hidden="true">
+								×
+							</span>
+						)}
+					</a>
+				))
+			}
+		</nav>
+		<p class="ml-auto text-small text-neutral-600 dark:text-neutral-400 max-md:hidden" role="status">
+			{results.length} {results.length === 1 ? "home matches" : "homes match"}
+		</p>
+		<nav class="flex items-center gap-1 text-small text-neutral-600 dark:text-neutral-400 max-md:ml-auto" aria-label="Sort">
+			Sort:
+			{
+				sorts.map((sort) =>
+					sort.id === query.sort ? (
+						<a class="border-b-2 border-primary-600 py-0.5 font-bold text-neutral-850 dark:border-primary-400 dark:text-neutral-100" href={searchHref(query, { sort: sort.id })} aria-current="true" title={"title" in sort ? sort.title : undefined}>
+							{sort.label}
+						</a>
+					) : (
+						<a class="px-1.5 py-0.5" href={searchHref(query, { sort: sort.id })} title={"title" in sort ? sort.title : undefined}>
+							{sort.label}
+						</a>
+					),
+				)
+			}
+		</nav>
+	</div>
+
+	<main class="grid min-h-0 flex-1 grid-cols-results max-md:grid-cols-1">
+		{/* The list scrolls inside its column. Its cards clip their photos, which lets a flex column squeeze them, so nothing in it may shrink. */}
+		<div class="flex flex-col gap-4 overflow-y-auto px-6 pt-4.5 pb-10 *:shrink-0 max-md:p-3.5">
+			<h1 class="sr-only">{title}</h1>
+			{
+				results.length ? (
+					results.map((home, i) => (
+						<ResultCard home={home} saved={saved.includes(home.id)} active={home.id === active} askHref={`${searchHref(query, { ask: home.id })}#home-${home.id}`} eager={i === 0} />
+					))
+				) : (
+					<div class="card grid gap-2 rounded-tile p-5">
+						<h2 class="text-name font-bold">No homes match this search.</h2>
+						<p class="text-neutral-600 dark:text-neutral-400">Take a filter off above, or <a class="font-bold text-primary-600 dark:text-primary-400" href="/search">see every home in {site.city}</a>.</p>
+					</div>
+				)
+			}
+			<Footer inList />
+		</div>
+		<DrawnMap
+			class="border-l border-neutral-200 dark:border-neutral-800 max-md:order-first max-md:h-map-sm max-md:border-l-0"
+			homes={results}
+			view={view}
+			saved={saved}
+			active={active}
+			label={`A drawn map of ${area?.data.name ?? site.city} with ${results.length} ${results.length === 1 ? "home" : "homes"} and their rents`}
+			linkPins
+		/>
+	</main>
+</Layout>

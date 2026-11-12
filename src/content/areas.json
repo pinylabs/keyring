@@ -1,0 +1,30 @@
+[
+  {
+    "id": "harbourside",
+    "name": "Harbourside",
+    "order": 1,
+    "blurb": "Flats over the water, a short walk from Quay Park and the ferry.",
+    "view": [0, 700, 800, 700]
+  },
+  {
+    "id": "millbrook",
+    "name": "Millbrook",
+    "order": 2,
+    "blurb": "Houses with gardens along the brook, and the common at the top of the hill.",
+    "view": [800, 0, 800, 700]
+  },
+  {
+    "id": "old-town",
+    "name": "Old Town",
+    "order": 3,
+    "blurb": "Lofts and studios in the old tannery streets, round the market square.",
+    "view": [0, 0, 800, 700]
+  },
+  {
+    "id": "eastgate",
+    "name": "Eastgate",
+    "order": 4,
+    "blurb": "Warehouse flats by the docks, the quietest rents in Northport.",
+    "view": [800, 700, 800, 700]
+  }
+]

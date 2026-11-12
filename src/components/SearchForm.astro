@@ -1,0 +1,49 @@
+---
+import { bedChoices, money, priceChoices, types, type Area } from "../lib/search.ts";
+
+interface Props {
+	areas: Area[];
+	/** The search the form suggests, from the site's settings. */
+	chosen: { area?: string; type?: string; beds?: number; max?: number };
+	city: string;
+}
+
+// The hero's search: a real form that asks the server with GET, so it works with no script and its result's
+// address can be shared.
+const { areas, chosen, city } = Astro.props;
+const field = "border-l border-neutral-200 px-4 py-2.5 first:border-l-0 dark:border-neutral-800 max-md:border-t max-md:border-l-0 max-md:first:col-span-full max-md:first:border-t-0";
+const label = "eyebrow block";
+const select = "w-full appearance-none border-0 bg-transparent pt-1 text-field font-semibold text-neutral-850 dark:text-neutral-100";
+---
+
+<form class="rise grid max-w-search-form grid-cols-search rounded-card bg-white p-2 text-neutral-850 shadow-search dark:bg-neutral-900 dark:text-neutral-100 max-md:grid-cols-2" style="--i:2" action="/search" method="get">
+	<div class={field}>
+		<label class={label} for="where">Where</label>
+		<select class={select} id="where" name="area">
+			<option value="">Anywhere in {city}</option>
+			{areas.map((area) => <option value={area.id} selected={area.id === chosen.area}>{area.data.name}</option>)}
+		</select>
+	</div>
+	<div class={field}>
+		<label class={label} for="type">Type</label>
+		<select class={select} id="type" name="type">
+			<option value="">Any</option>
+			{types.map((type) => <option value={type.id} selected={type.id === chosen.type}>{type.label}</option>)}
+		</select>
+	</div>
+	<div class={field}>
+		<label class={label} for="beds">Bedrooms</label>
+		<select class={select} id="beds" name="beds">
+			<option value="">Any</option>
+			{bedChoices.map((beds) => <option value={beds} selected={beds === chosen.beds}>{beds}+</option>)}
+		</select>
+	</div>
+	<div class={field}>
+		<label class={label} for="max">Up to</label>
+		<select class={select} id="max" name="max">
+			<option value="">Any price</option>
+			{priceChoices.map((max) => <option value={max} selected={max === chosen.max}>{money(max)} pcm</option>)}
+		</select>
+	</div>
+	<button class="btn-primary button rounded-button px-7 text-field max-md:col-span-full max-md:mt-1.5 max-md:py-3.5" type="submit">Search</button>
+</form>

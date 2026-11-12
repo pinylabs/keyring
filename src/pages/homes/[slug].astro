@@ -1,0 +1,51 @@
+---
+import { getEntry, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import DrawnMap from "../../components/DrawnMap.astro";
+import EnquiryForm from "../../components/EnquiryForm.astro";
+import Heart from "../../components/Heart.astro";
+import { kind, money, photoSrc, resultFacts, searchHref, shortDate } from "../../lib/search.ts";
+import { shortlistOf } from "../../lib/visit.ts";
+
+// One home: its photo, rent and facts, its place on the drawn map, the heart and the enquiry.
+const home = await getEntry("homes", Astro.params.slug ?? "");
+if (!home) return Astro.rewrite("/404");
+const [area, photo, saved] = await Promise.all([getEntry(home.data.area), getEntry(home.data.photo), shortlistOf(Astro)]);
+const { Content } = await render(home);
+const isSaved = saved.includes(home.id);
+---
+
+<Layout title={`${home.data.title}, ${area.data.name}`} description={`${kind(home)} to rent on ${home.data.title}, ${area.data.name}, at ${money(home.data.rent)} a month. A sample listing.`}>
+	<main class="wrap pt-6 pb-20">
+		<p class="mb-5 text-small font-semibold">
+			<a class="text-primary-600 dark:text-primary-400" href={searchHref({ area: area.id, has: [], sort: "newest" })}>← Homes in {area.data.name}</a>
+		</p>
+		<div class="grid grid-cols-home items-start gap-10 max-md:grid-cols-1 max-md:gap-6">
+			<div class="card relative overflow-hidden rounded-card">
+				<img class="block aspect-4/3 w-full object-cover" src={photoSrc(photo.data.src, 1200)} width="1200" height="900" alt={photo.data.alt} />
+				{home.data.badge && <span class="absolute top-3 left-3 rounded-pill bg-secondary-600 px-2.5 py-1 text-label font-extrabold text-white dark:bg-secondary-400 dark:text-neutral-950">{home.data.badge}</span>}
+				<Heart home={home.id} title={home.data.title} saved={isSaved} look="photo" />
+			</div>
+			<div class="grid gap-5">
+				<div>
+					<p class="eyebrow">{area.data.name}</p>
+					<h1 class="mt-1 text-title font-extrabold">{home.data.title}</h1>
+					<p class="mt-1 text-price font-extrabold">{money(home.data.rent)} <small class="text-small font-semibold text-neutral-600 dark:text-neutral-400">pcm</small></p>
+					<p class="mt-2.5 flex flex-wrap gap-x-3.5 gap-y-1 text-small text-neutral-600 dark:text-neutral-400">
+						<span>{kind(home)}</span>{resultFacts(home).map((fact) => <span>{fact}</span>)}
+					</p>
+				</div>
+				<div class="leading-body text-neutral-600 dark:text-neutral-400"><Content /></div>
+				<p class="text-caption text-neutral-600 dark:text-neutral-400">Listed {shortDate(home.data.listed)}. A sample home: Keyring and {area.data.name} are made up.</p>
+				<EnquiryForm home={home.id} title={home.data.title} fragment="enquiry" look="page" />
+			</div>
+		</div>
+		<DrawnMap
+			class="card mt-10 h-map-detail rounded-tile"
+			homes={[home]}
+			view={area.data.view}
+			saved={saved}
+			label={`A drawn map of ${area.data.name} with ${home.data.title} pinned`}
+		/>
+	</main>
+</Layout>

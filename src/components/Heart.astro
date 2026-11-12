@@ -1,0 +1,34 @@
+---
+import { actions } from "astro:actions";
+import { actionHref } from "../lib/visit.ts";
+
+interface Props {
+	home: string;
+	title: string;
+	saved: boolean;
+	/** `photo` is the round heart over a home's photo; `button` is the Save button beside a result. */
+	look: "photo" | "button";
+	/** Where the visitor lands back after the redirect. */
+	fragment?: string;
+}
+
+// The heart is a form: it posts to the shortlist action, which works with no script, and the page comes back
+// with the home saved or taken off.
+const { home, title, saved, look, fragment } = Astro.props;
+const label = `Save ${title} to your shortlist`;
+---
+
+<form method="post" action={actionHref(Astro, String(actions.shortlist), fragment)} class={look === "photo" ? "contents" : undefined}>
+	<input type="hidden" name="home" value={home} />
+	{
+		look === "photo" ? (
+			<button class:list={["heart", { on: saved }]} type="submit" aria-label={label} aria-pressed={saved ? "true" : "false"}>
+				{saved ? "♥" : "♡"}
+			</button>
+		) : (
+			<button class:list={["btn", "button", { on: saved }]} type="submit" aria-label={label} aria-pressed={saved ? "true" : "false"}>
+				<span aria-hidden="true">{saved ? "♥ Saved" : "♡ Save"}</span>
+			</button>
+		)
+	}
+</form>

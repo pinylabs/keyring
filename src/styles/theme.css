@@ -1,0 +1,169 @@
+/* Keyring's design tokens, the one file that sets the template's look. Every colour, face, size, radius, shadow and
+   measure the pages use is named here, and the markup reaches them only through Tailwind's utilities: change a value
+   here and every page follows. `static` keeps every token in the stylesheet, so a design panel can edit it live. */
+@theme static {
+  /* Tailwind's own palette, type scale and radii are replaced by Keyring's, so nothing off-brand can slip in. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --container-*: initial;
+  --breakpoint-*: initial;
+
+  --color-white: #ffffff;
+
+  /* Primary: brick red. 600 is the light accent and 400 the dark one; 700 and 300 are their deeper hover tones. */
+  --color-primary: #b5412b;
+  --color-primary-50: #fff3ef;
+  --color-primary-100: #ffe2d9;
+  --color-primary-200: #ffc2b1;
+  --color-primary-300: #ff8466;
+  --color-primary-400: #e2654b;
+  --color-primary-500: #cc5238;
+  --color-primary-600: #b5412b;
+  --color-primary-700: #8f2f1d;
+  --color-primary-800: #6f2517;
+  --color-primary-900: #4f1b11;
+  --color-primary-950: #2e0f09;
+
+  /* Secondary: garden green. The "New" badge is 600 in light and 400 in dark; the drawn map's parks are 100 and 900. */
+  --color-secondary: #2f7d5b;
+  --color-secondary-50: #f1f7ec;
+  --color-secondary-100: #dbe8cf;
+  --color-secondary-200: #b8dcc4;
+  --color-secondary-300: #8ccfab;
+  --color-secondary-400: #5fc093;
+  --color-secondary-500: #3f9f74;
+  --color-secondary-600: #2f7d5b;
+  --color-secondary-700: #276449;
+  --color-secondary-800: #24503b;
+  --color-secondary-900: #22301e;
+  --color-secondary-950: #141c11;
+
+  /* Tertiary: harbour blue, the drawn map's water, 100 in light and 900 in dark. */
+  --color-tertiary: #cfe3ea;
+  --color-tertiary-50: #eef6f8;
+  --color-tertiary-100: #cfe3ea;
+  --color-tertiary-200: #aacfdb;
+  --color-tertiary-300: #7fb4c6;
+  --color-tertiary-400: #5597ad;
+  --color-tertiary-500: #3c7c93;
+  --color-tertiary-600: #316477;
+  --color-tertiary-700: #2a5161;
+  --color-tertiary-800: #24424f;
+  --color-tertiary-900: #1d3640;
+  --color-tertiary-950: #122228;
+
+  /* Neutral: cream and ink. Light pages use ground 50, map land 100, rule 200, soft words 600 and ink 850 on white
+     cards; dark pages use ink 100, soft words 400, map roads 700, rule 800, cards 900, map land 925 and ground 950. */
+  --color-neutral: #2a1f1a;
+  --color-neutral-50: #fbf6ee;
+  --color-neutral-100: #f4ebe0;
+  --color-neutral-200: #ece2d4;
+  --color-neutral-300: #d9cbb9;
+  --color-neutral-400: #b3a395;
+  --color-neutral-500: #948374;
+  --color-neutral-600: #75655b;
+  --color-neutral-700: #3a2e27;
+  --color-neutral-800: #33271f;
+  --color-neutral-850: #2a1f1a;
+  --color-neutral-900: #221a16;
+  --color-neutral-925: #1e1814;
+  --color-neutral-950: #17110e;
+
+  /* The one face, from Google Fonts, which the layout links. */
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Type scale. Each size carries its line height and tracking; `leading-*` and `tracking-*` adjust one use. */
+  --text-label: 12px;
+  --text-label--line-height: normal;
+  --text-note: 12.5px;
+  --text-note--line-height: normal;
+  --text-caption: 13px;
+  --text-caption--line-height: normal;
+  --text-small: 14px;
+  --text-small--line-height: normal;
+  --text-nav: 15px;
+  --text-nav--line-height: normal;
+  --text-body: 16px;
+  --text-body--line-height: normal;
+  --text-field: 17px;
+  --text-field--line-height: normal;
+  --text-heart: 18px;
+  --text-heart--line-height: normal;
+  --text-name: 19px;
+  --text-name--line-height: normal;
+  --text-lede: 20px;
+  --text-lede--line-height: normal;
+  --text-price-sm: 20px;
+  --text-price-sm--line-height: normal;
+  --text-mark-sm: 21px;
+  --text-mark-sm--line-height: normal;
+  --text-mark: 22px;
+  --text-mark--line-height: normal;
+  --text-price: 22px;
+  --text-price--line-height: normal;
+  --text-title: 34px;
+  --text-title--line-height: normal;
+  --text-title--letter-spacing: -0.02em;
+  --text-hero-sm: 40px;
+  --text-hero-sm--line-height: 1;
+  --text-hero-sm--letter-spacing: -0.035em;
+  --text-hero: 72px;
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
+
+  --leading-normal: normal;
+  --leading-body: 1.55;
+
+  --tracking-normal: 0em;
+  --tracking-mark: -0.02em;
+  --tracking-field: 0.05em;
+  --tracking-label: 0.06em;
+  --tracking-map: 0.08em;
+
+  /* Shapes: the hero's frame, a home's card, a tile, the search button, a small control, and every pill. */
+  --radius-hero: 22px;
+  --radius-card: 16px;
+  --radius-tile: 14px;
+  --radius-button: 12px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  --shadow-search: 0 18px 50px rgb(31 18 12 / 0.28);
+
+  /* Spacing follows Tailwind's 4px step; these are the few fixed sizes that are not a step of it. */
+  --spacing: 0.25rem;
+  --spacing-header: 74px;
+  --spacing-bar: 68px;
+  --spacing-hero: 560px;
+  --spacing-heart: 38px;
+  --spacing-thumb: 150px;
+  --spacing-map-sm: 320px;
+  --spacing-map-detail: 360px;
+
+  /* Measures: the page, the hero's heading and words, the search form, the enquiry's note and an article. */
+  --container-page: 1280px;
+  --container-hero-heading: 640px;
+  --container-hero-lede: 520px;
+  --container-search-form: 980px;
+  --container-demo-note: 280px;
+  --container-article: 760px;
+
+  /* Grids: the hero's search, the results beside the map, a result's photo beside its words, a home's page. */
+  --grid-template-columns-search: 1.4fr 1fr 1fr 1fr auto;
+  --grid-template-columns-results: 560px 1fr;
+  --grid-template-columns-result: 180px 1fr;
+  --grid-template-columns-result-sm: 120px 1fr;
+  --grid-template-columns-home: 1.3fr 1fr;
+
+  /* One breakpoint: the phone layout is 760px wide and narrower, as the design draws it. */
+  --breakpoint-md: 761px;
+
+  /* Motion: the easing every glide shares, and the springy one the map's pins drop with. */
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-drop: cubic-bezier(0.3, 1.5, 0.5, 1);
+}

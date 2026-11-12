@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "keyring",
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": "./dist",
+	},
+	// The session store: Astro's Cloudflare adapter keeps each visitor's shortlist and enquiries here. `astro dev`
+	// uses Wrangler's local state in .wrangler/; a deploy provisions the namespace.
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+		},
+	],
+}

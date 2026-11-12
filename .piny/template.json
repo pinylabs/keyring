@@ -1,0 +1,8 @@
+{
+  "form": 1,
+  "name": "Keyring",
+  "line": "Homes to rent: a search on the server, a drawn map and a shortlist",
+  "order": 100,
+  "thumbnail": ".piny/thumbnail.webp",
+  "preview": ".piny/preview.webp"
+}

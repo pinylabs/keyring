@@ -1,0 +1,39 @@
+---
+import { getEntry } from "astro:content";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+	/** The page's own title; the site's name follows it. The home page passes none and takes the site's title. */
+	title?: string;
+	description?: string;
+	/** The results' full-height layout: a bar for a header, the `filters` slot under it, and the footer left to the
+	 * page, which puts it at the end of its list. */
+	app?: boolean;
+	/** Classes for the body, such as the results' full-height column. */
+	bodyClass?: string;
+}
+
+const site = (await getEntry("site", "keyring"))!.data;
+const { title, description = site.description, app = false, bodyClass = "" } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : site.title;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" />
+	</head>
+	<body class={bodyClass}>
+		<Header app={app}><slot name="filters" /></Header>
+		<slot />
+		{!app && <Footer />}
+	</body>
+</html>

@@ -1,0 +1,46 @@
+---
+import { shortlistOf } from "../lib/visit.ts";
+
+interface Props {
+	/** The results' bar: full width, sticky, with the filters under it. */
+	app?: boolean;
+}
+
+const { app = false } = Astro.props;
+const saved = (await shortlistOf(Astro)).length;
+const here = Astro.url.pathname;
+---
+
+{
+	app ? (
+		<header class="sticky top-0 z-5 border-b border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
+			<div class="flex h-bar items-center justify-between px-6 max-md:px-3.5">
+				<a class="flex items-center gap-2 text-mark-sm font-extrabold tracking-mark" href="/">
+					<svg class="size-6 text-primary-600 dark:text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="15" r="5" /><path d="M11.5 11.5 20 3m-3 3 2 2m-4 0 2 2" /></svg>
+					Keyring
+				</a>
+				<a class="shortlist-pill" href="/shortlist" aria-label={`Shortlist: ${saved} ${saved === 1 ? "home" : "homes"}`} aria-current={here === "/shortlist" ? "page" : undefined}>
+					<span aria-hidden="true">♥</span> Shortlist <i class="count">{saved}</i>
+				</a>
+			</div>
+			<slot />
+		</header>
+	) : (
+		<header>
+			<div class="wrap flex h-header items-center justify-between">
+				<a class="flex items-center gap-2 text-mark font-extrabold tracking-mark" href="/">
+					<svg class="size-6.5 text-primary-600 dark:text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="15" r="5" /><path d="M11.5 11.5 20 3m-3 3 2 2m-4 0 2 2" /></svg>
+					Keyring
+				</a>
+				<nav class="flex items-center gap-6.5 text-nav font-semibold" aria-label="Main">
+					<a class="max-md:hidden" href="/search">Rent</a>
+					<a class="max-md:hidden" href="/#areas">Areas</a>
+					<a class="max-md:hidden" href="/#how">How it works</a>
+					<a class="shortlist-pill" href="/shortlist" aria-label={`Shortlist: ${saved} ${saved === 1 ? "home" : "homes"}`} aria-current={here === "/shortlist" ? "page" : undefined}>
+						<span aria-hidden="true">♥</span> Shortlist <i class="count">{saved}</i>
+					</a>
+				</nav>
+			</div>
+		</header>
+	)
+}

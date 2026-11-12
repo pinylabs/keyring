@@ -1,0 +1,53 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import ResultCard from "../components/ResultCard.astro";
+import { searchHref } from "../lib/search.ts";
+import { enquiriesOf, shortlistOf } from "../lib/visit.ts";
+
+// The visitor's shortlist and the enquiries they wrote, both kept in this visit's session.
+const site = (await getEntry("site", "keyring"))!.data;
+const [saved, enquiries] = await Promise.all([shortlistOf(Astro), enquiriesOf(Astro)]);
+const all = await getCollection("homes");
+const homes = saved.flatMap((id) => all.filter((home) => home.id === id));
+const titleOf = (id: string) => all.find((home) => home.id === id)?.data.title ?? id;
+const when = (at: string) => new Date(at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+---
+
+<Layout title="Your shortlist">
+	<main class="wrap max-w-article pt-6 pb-20">
+		<h1 class="text-title font-extrabold">Your shortlist</h1>
+		<p class="mt-2 leading-body text-neutral-600 dark:text-neutral-400">The homes you saved with the heart, kept for this visit in the site's session. There's no account: close the browser and they're gone.</p>
+		<div class="mt-6 flex flex-col gap-4">
+			{
+				homes.length ? (
+					homes.map((home) => <ResultCard home={home} saved active={false} askHref={`/homes/${home.id}#enquiry`} />)
+				) : (
+					<div class="card grid gap-2 rounded-tile p-5">
+						<h2 class="text-name font-bold">Nothing saved yet.</h2>
+						<p class="text-neutral-600 dark:text-neutral-400">Tap the heart on any home and it waits here. <a class="font-bold text-primary-600 dark:text-primary-400" href={searchHref({ has: [], sort: "newest" })}>Look at every home in {site.city}</a>.</p>
+					</div>
+				)
+			}
+		</div>
+
+		<h2 id="enquiries" class="mt-14 scroll-mt-4 text-title font-extrabold">Your enquiries</h2>
+		<p class="mt-2 leading-body text-neutral-600 dark:text-neutral-400">{site.demoNote}</p>
+		<div class="mt-6 flex flex-col gap-4">
+			{
+				enquiries.length ? (
+					[...enquiries].reverse().map((enquiry) => (
+						<article class="card grid gap-1.5 rounded-tile p-5">
+							<p class="eyebrow">{when(enquiry.at)} UTC · kept, not sent</p>
+							<h3 class="text-name font-bold"><a href={`/homes/${enquiry.home}`}>{titleOf(enquiry.home)}</a></h3>
+							<p class="text-small text-neutral-600 dark:text-neutral-400">From {enquiry.name}, {enquiry.email}</p>
+							<p class="leading-body whitespace-pre-line">{enquiry.message}</p>
+						</article>
+					))
+				) : (
+					<p class="card rounded-tile p-5 text-neutral-600 dark:text-neutral-400">None yet. Ask about a home from its card or its page.</p>
+				)
+			}
+		</div>
+	</main>
+</Layout>

@@ -1,0 +1,85 @@
+---
+import { money, station, type Home } from "../lib/search.ts";
+
+interface Props {
+	/** The homes to pin, in the order their pins drop. */
+	homes: Home[];
+	/** The part of the city to show: x, y, width and height on the 1600 by 1400 drawing. */
+	view: [number, number, number, number];
+	saved: string[];
+	/** The home being asked about, whose pin is ink. */
+	active?: string;
+	/** What the map shows, in words. */
+	label: string;
+	/** Each pin is a link to its home's result on the same page. */
+	linkPins?: boolean;
+	class?: string;
+}
+
+/*
+ * Northport, drawn: no tile service, no key and no script. The city is one drawing of four areas, Old Town and
+ * Millbrook above, Harbourside and Eastgate on the water, and the map shows the part the search asks for. Labels and
+ * pins keep their size on the screen whatever part is shown, so they are scaled by the view's width.
+ */
+const { homes, view, saved, active, label, linkPins = false, class: className } = Astro.props;
+const k = view[2] / 800;
+const whole = view[2] > 800;
+const at = (x: number, y: number) => `translate(${x} ${y}) scale(${k})`;
+const labels: { text: string; x: number; y: number; minor?: boolean }[] = [
+	{ text: "Old Town", x: 350, y: 290 },
+	{ text: "Castle Green", x: 95, y: 130, minor: true },
+	{ text: "Millbrook", x: 1240, y: 300 },
+	{ text: "Millbrook Common", x: 1262, y: 180, minor: true },
+	{ text: "Harbourside", x: 400, y: 910 },
+	{ text: "Quay Park", x: 545, y: 870, minor: true },
+	{ text: "Northport Harbour", x: 60, y: 1320 },
+	{ text: "Eastgate", x: 960, y: 870 },
+];
+---
+
+<div class:list={["relative overflow-hidden bg-neutral-100 dark:bg-neutral-925", className]}>
+	<svg class="block size-full" viewBox={view.join(" ")} preserveAspectRatio="xMidYMid slice" role="group" aria-label={label}>
+		<g aria-hidden="true">
+			<path class="fill-tertiary-100 dark:fill-tertiary-900" d="M0 1220 C 160 1170, 300 1260, 470 1220 S 720 1150, 800 1180 S 1080 1250, 1260 1200 S 1500 1150, 1600 1170 V1400 H0Z" />
+			<path class="fill-none stroke-tertiary-100 dark:stroke-tertiary-900" stroke-width="18" stroke-linecap="round" d="M1040 0 C 1080 160, 980 300, 1060 440 S 1180 620, 1140 700 C 1120 820, 1180 980, 1150 1190" />
+			<path class="fill-secondary-100 dark:fill-secondary-900" d="M520 790 h170 v140 h-170z M80 60 h190 v120 h-190z M1250 90 h240 v170 h-240z" />
+			<path class="fill-none stroke-white dark:stroke-neutral-700" stroke-width="14" stroke-linecap="round" d="M0 1120 C 200 1100, 420 1140, 800 1080 S 1300 1110, 1600 1060 M300 0 C 320 300, 320 520, 330 700 C 340 860, 300 1000, 360 1220 M0 360 C 250 330, 520 390, 800 350 S 1300 380, 1600 330 M1200 0 C 1190 300, 1230 500, 1210 700 S 1190 1000, 1220 1180" />
+			<path class="fill-none stroke-white dark:stroke-neutral-700" stroke-width="6" d="M120 0 V 1170 M560 0 C 540 200, 580 450, 560 700 C 560 860, 600 1000, 590 1140 M0 160 H 800 M60 540 H 760 M420 220 L 520 300 L 640 260 M0 930 H 1600 M180 1020 H 620 M880 0 V 1150 M1400 0 C 1380 250, 1420 450, 1400 700 C 1410 900, 1380 1050, 1390 1160 M800 560 H 1600 M1100 200 H 1600 M1000 1010 H 1500" />
+			{
+				labels
+					.filter((l) => !(whole && l.minor))
+					.map((l) => (
+						<text class="fill-neutral-600 text-nav font-bold tracking-map uppercase dark:fill-neutral-400" transform={at(l.x, l.y)}>
+							{l.text}
+						</text>
+					))
+			}
+			<g transform={at(station[0], station[1])}>
+				<rect class="fill-neutral-850 dark:fill-neutral-100" x="-9" y="-9" width="18" height="18" rx="4" />
+				<text class="fill-neutral-600 text-caption font-bold dark:fill-neutral-400" x="15" y="5">Station</text>
+			</g>
+		</g>
+		{
+			homes.map((home, i) => {
+				const pin = (
+					<g transform={at(home.data.pin[0], home.data.pin[1])}>
+						<g class:list={["pin", { saved: saved.includes(home.id), active: home.id === active }]} style={`--i:${i}`}>
+							<rect x="-39" y="-15" width="78" height="30" rx="15" stroke-width="1.5" />
+							<text text-anchor="middle" y="5">{money(home.data.rent)}</text>
+						</g>
+					</g>
+				);
+				return linkPins ? (
+					<a href={`#home-${home.id}`} aria-label={`${home.data.title}, ${money(home.data.rent)} pcm`}>
+						{pin}
+					</a>
+				) : (
+					pin
+				);
+			})
+		}
+	</svg>
+	<p class="card absolute bottom-4 left-4 rounded-control px-3 py-2 text-caption text-neutral-600 dark:text-neutral-400">
+		Drawn map · <b class="text-primary-600 dark:text-primary-400" aria-hidden="true">●</b><span class="sr-only">brick pins are</span> on your shortlist
+	</p>
+</div>

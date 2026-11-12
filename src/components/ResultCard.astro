@@ -1,0 +1,45 @@
+---
+import { getEntry } from "astro:content";
+import EnquiryForm from "./EnquiryForm.astro";
+import Heart from "./Heart.astro";
+import { money, photoSrc, resultFacts, type Home } from "../lib/search.ts";
+
+interface Props {
+	home: Home;
+	saved: boolean;
+	/** The visitor is asking about this home: its card is outlined and its enquiry form is open. */
+	active: boolean;
+	/** The address that opens this card's enquiry. */
+	askHref: string;
+	/** The first result's photo loads at once; the rest wait until they are near. */
+	eager?: boolean;
+}
+
+// A result: the area first, then the rent, the street and its facts, with Save and Ask.
+const { home, saved, active, askHref, eager = false } = Astro.props;
+const [area, photo] = await Promise.all([getEntry(home.data.area), getEntry(home.data.photo)]);
+const anchor = `home-${home.id}`;
+---
+
+<article id={anchor} class:list={["card reveal grid scroll-mt-4 grid-cols-result gap-4 overflow-hidden rounded-tile max-md:grid-cols-result-sm", { "outline-2 outline-primary-600 dark:outline-primary-400": active }]}>
+	<div class="relative">
+		<img class="block size-full min-h-thumb object-cover" src={photoSrc(photo.data.src, 600)} width="600" height="450" loading={eager ? undefined : "lazy"} alt={photo.data.alt} />
+	</div>
+	<div class="py-3.5 pr-4">
+		<p class="eyebrow">{area.data.name}</p>
+		<p class="text-price-sm font-extrabold">{money(home.data.rent)} <small class="text-caption font-semibold text-neutral-600 dark:text-neutral-400">pcm</small></p>
+		<h2 class="mt-0.5 font-semibold"><a href={`/homes/${home.id}`}>{home.data.title}, {area.data.name}</a></h2>
+		<p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-caption text-neutral-600 dark:text-neutral-400">{resultFacts(home).map((fact) => <span>{fact}</span>)}</p>
+		<div class="mt-3 flex flex-wrap gap-2">
+			<Heart home={home.id} title={home.data.title} saved={saved} look="button" fragment={anchor} />
+			{
+				active ? (
+					<a class="btn ink button" href={`#enquiry-${home.id}`}>Ask about this home</a>
+				) : (
+					<a class="btn ink button" href={askHref} aria-label={`Ask about ${home.data.title}`}>Ask</a>
+				)
+			}
+		</div>
+	</div>
+	{active && <EnquiryForm home={home.id} title={home.data.title} fragment={`enquiry-${home.id}`} />}
+</article>

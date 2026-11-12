@@ -1,0 +1,64 @@
+---
+import { actions, isInputError } from "astro:actions";
+import { getEntry } from "astro:content";
+import { actionHref } from "../lib/visit.ts";
+
+interface Props {
+	home: string;
+	title: string;
+	/** Where the visitor lands back after the redirect. */
+	fragment: string;
+	/** The enquiry under a result is a row of the card; on a home's page it stands on its own. */
+	look?: "result" | "page";
+}
+
+// The enquiry posts to the `enquire` action, which checks it on the server and keeps it in the visitor's session.
+// The demo sends nothing, and says so.
+const { home, title, fragment, look = "result" } = Astro.props;
+const site = (await getEntry("site", "keyring"))!.data;
+const result = Astro.getActionResult(actions.enquire);
+const fields = Astro.locals.fields ?? {};
+const mine = result && (result.data?.home === home || fields.home === home);
+const sent = mine && !result.error;
+const errors = mine && result.error && isInputError(result.error) ? result.error.fields : {};
+const failed = mine && result.error && !isInputError(result.error) ? result.error.message : null;
+const value = (name: string) => (mine && result.error ? fields[name] : undefined);
+const id = (name: string) => `${name}-${home}`;
+const frame = look === "result" ? "col-span-full border-t border-neutral-200 p-4 dark:border-neutral-800" : "card rounded-tile p-5";
+---
+
+{
+	sent ? (
+		<div id={fragment} class:list={[frame, "grid gap-1.5"]} role="status">
+			<p class="font-bold">Kept with your visit: your enquiry about {title}.</p>
+			<p class="text-small leading-body text-neutral-600 dark:text-neutral-400">
+				The server checked it and kept it in this visit's session. This demo sends nothing. <a class="font-bold text-primary-600 dark:text-primary-400" href="/shortlist#enquiries">See what you wrote</a>
+			</p>
+		</div>
+	) : (
+		<form id={fragment} class:list={[frame, "grid grid-cols-2 gap-2.5 max-md:grid-cols-1"]} method="post" action={actionHref(Astro, String(actions.enquire), fragment)} novalidate>
+			<input type="hidden" name="home" value={home} />
+			{look === "page" && <h2 class="col-span-full text-name font-bold">Ask about {title}</h2>}
+			<div>
+				<label class="mb-1 block text-label font-bold tracking-field text-neutral-600 uppercase dark:text-neutral-400" for={id("name")}>Your name</label>
+				<input class="input" id={id("name")} name="name" autocomplete="name" placeholder="Priya Shah" required value={value("name")} aria-invalid={errors.name ? "true" : undefined} aria-describedby={errors.name ? id("name-error") : undefined} />
+				{errors.name && <p id={id("name-error")} class="mt-1 text-note text-primary-700 dark:text-primary-300">{errors.name[0]}</p>}
+			</div>
+			<div>
+				<label class="mb-1 block text-label font-bold tracking-field text-neutral-600 uppercase dark:text-neutral-400" for={id("email")}>Email</label>
+				<input class="input" id={id("email")} name="email" type="email" autocomplete="email" placeholder="priya@example.com" required value={value("email")} aria-invalid={errors.email ? "true" : undefined} aria-describedby={errors.email ? id("email-error") : undefined} />
+				{errors.email && <p id={id("email-error")} class="mt-1 text-note text-primary-700 dark:text-primary-300">{errors.email[0]}</p>}
+			</div>
+			<div class="col-span-full">
+				<label class="mb-1 block text-label font-bold tracking-field text-neutral-600 uppercase dark:text-neutral-400" for={id("message")}>Message</label>
+				<textarea class="input" id={id("message")} name="message" rows="2" placeholder="Is the balcony south-facing, and could I view it on Saturday?" required aria-invalid={errors.message ? "true" : undefined} aria-describedby={errors.message ? id("message-error") : undefined}>{value("message")}</textarea>
+				{errors.message && <p id={id("message-error")} class="mt-1 text-note text-primary-700 dark:text-primary-300">{errors.message[0]}</p>}
+			</div>
+			{failed && <p class="col-span-full text-note text-primary-700 dark:text-primary-300" role="alert">{failed}</p>}
+			<div class="col-span-full flex items-center justify-between gap-3">
+				<small class="max-w-demo-note text-note text-neutral-600 dark:text-neutral-400">{site.demoNote}</small>
+				<button class="btn-primary button px-5 py-3 text-nav" type="submit">Send enquiry</button>
+			</div>
+		</form>
+	)
+}

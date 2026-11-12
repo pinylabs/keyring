@@ -1,0 +1,32 @@
+{
+  "keyring": {
+    "name": "Keyring",
+    "city": "Northport",
+    "title": "Keyring — homes to rent in Northport",
+    "description": "Homes to rent in Northport, a made-up city: search them, keep a shortlist and ask about one.",
+    "hero": {
+      "heading": "Find a place to rent in Northport.",
+      "lede": "Every home checked by someone who's been inside it. No fees, no surprises.",
+      "photo": "balconies",
+      "search": { "area": "harbourside", "type": "flat", "beds": 2, "max": 1600 }
+    },
+    "newHeading": "New this week",
+    "areasHeading": "Where people are moving",
+    "how": [
+      {
+        "title": "Search, on the server",
+        "text": "Filters run where the homes are kept, so a search is fast on any phone and its address can be shared."
+      },
+      {
+        "title": "Keep a shortlist",
+        "text": "Tap the heart. Your shortlist follows you around the site for this visit, no account needed."
+      },
+      {
+        "title": "Ask about a home",
+        "text": "One short form per home. In this demo, your enquiry stays with you and nothing is sent."
+      }
+    ],
+    "footer": "Keyring is a template's sample letting agent; its homes are sample content.",
+    "demoNote": "This demo sends nothing: your enquiry is checked on the server and kept with your visit."
+  }
+}

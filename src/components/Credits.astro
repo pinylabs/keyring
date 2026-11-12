@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+
+// The photos' credits, as the design gives them: each photographer once, linked to the page of their first photo.
+const photos = (await getCollection("photos")).sort((a, b) => a.data.order - b.data.order);
+const byPhotographer = new Map<string, string>();
+for (const photo of photos) if (!byPhotographer.has(photo.data.photographer)) byPhotographer.set(photo.data.photographer, photo.data.page);
+const credits = [...byPhotographer];
+---
+
+Photos: {
+	credits.map(([name, page], i) => (
+		<>
+			<a class="underline decoration-neutral-300 underline-offset-2 dark:decoration-neutral-700" href={page}>{name}</a>{i < credits.length - 1 ? ", " : ""}
+		</>
+	))
+} on Unsplash.

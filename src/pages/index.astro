@@ -1,0 +1,71 @@
+---
+import { getEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import HomeCard from "../components/HomeCard.astro";
+import SearchForm from "../components/SearchForm.astro";
+import { allAreas, allHomes, areaStats, money, photoSrc, searchHref } from "../lib/search.ts";
+import { shortlistOf } from "../lib/visit.ts";
+
+const site = (await getEntry("site", "keyring"))!.data;
+const [homes, areas, saved, hero] = await Promise.all([allHomes(), allAreas(), shortlistOf(Astro), getEntry(site.hero.photo)]);
+const newest = homes.slice(0, 3);
+---
+
+<Layout>
+	<main>
+		<div class="hero-shade relative isolate mx-6 mt-1.5 h-hero overflow-hidden rounded-hero text-white max-md:mx-2.5 max-md:mt-0 max-md:h-auto max-md:pt-15 max-md:pb-5.5">
+			<img class="absolute inset-0 -z-2 size-full object-cover" src={photoSrc(hero.data.src, 2000)} width="2000" height="1333" alt={hero.data.alt} />
+			<div class="wrap flex h-full flex-col justify-center">
+				<h1 class="rise max-w-hero-heading text-hero font-extrabold max-md:text-hero-sm">{site.hero.heading}</h1>
+				<p class="rise mt-4 mb-7.5 max-w-hero-lede text-lede opacity-92 max-md:text-field" style="--i:1">{site.hero.lede}</p>
+				<SearchForm areas={areas} chosen={site.hero.search} city={site.city} />
+			</div>
+		</div>
+
+		<section class="pt-18" aria-labelledby="new">
+			<div class="wrap">
+				<div class="mb-5.5 flex items-end justify-between">
+					<h2 id="new" class="text-title font-extrabold">{site.newHeading}</h2>
+					<a class="font-bold text-primary-600 dark:text-primary-400" href="/search">See all {homes.length} →</a>
+				</div>
+				<div class="grid grid-cols-3 gap-6 max-md:grid-cols-1">
+					{newest.map((home) => <HomeCard home={home} saved={saved.includes(home.id)} />)}
+				</div>
+			</div>
+		</section>
+
+		<section id="areas" class="pt-18" aria-labelledby="areas-heading">
+			<div class="wrap">
+				<div class="mb-5.5 flex items-end justify-between">
+					<h2 id="areas-heading" class="text-title font-extrabold">{site.areasHeading}</h2>
+				</div>
+				<div class="grid grid-cols-4 gap-4 max-md:grid-cols-2">
+					{
+						areas.map((area) => {
+							const { count, from } = areaStats(area, homes);
+							return (
+								<a class="card lift-card reveal rounded-tile p-5" href={searchHref({ area: area.id, has: [], sort: "newest" })} title={area.data.blurb}>
+									<h3 class="text-name font-bold">{area.data.name}</h3>
+									<span class="mt-1.5 block text-small text-neutral-600 dark:text-neutral-400">
+										{count} {count === 1 ? "home" : "homes"} · from {money(from)}
+									</span>
+								</a>
+							);
+						})
+					}
+				</div>
+			</div>
+		</section>
+
+		<section id="how" class="wrap grid grid-cols-3 gap-6 pt-18 pb-20 max-md:grid-cols-1" aria-label="How it works">
+			{
+				site.how.map((step) => (
+					<div class="reveal border-t-3 border-primary-600 pt-4 dark:border-primary-400">
+						<h3 class="text-name font-bold">{step.title}</h3>
+						<p class="mt-1.5 leading-body text-neutral-600 dark:text-neutral-400">{step.text}</p>
+					</div>
+				))
+			}
+		</section>
+	</main>
+</Layout>

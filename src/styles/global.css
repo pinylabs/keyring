@@ -1,0 +1,178 @@
+/* Keyring's one stylesheet. The tokens are in theme.css; the pages are styled with Tailwind's utilities in their
+   markup. What stays here is what utilities cannot say cleanly: the shared parts of cards, chips and buttons, the
+   hero's shade, the drawn map's pins, and the motion. */
+
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Dark follows the visitor's system, as the design always has. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/* The design's controls and chips have a one-and-a-half pixel edge. */
+@utility border-control {
+  border-width: 1.5px;
+}
+
+/* A white card on the cream ground: a home, an area, a result, the map's key. A utility, so the chips and buttons
+   below can build on it. */
+@utility card {
+  @apply border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900;
+}
+
+@layer base {
+  /* Tailwind's preflight gives html a line height of 1.5; Keyring's text keeps the browser's normal one. */
+  html {
+    @apply scheme-light-dark bg-neutral-50 leading-normal dark:bg-neutral-950;
+  }
+  body {
+    @apply overflow-x-clip bg-neutral-50 font-sans text-neutral-850 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+  }
+  ::placeholder {
+    @apply text-neutral-400 opacity-100 dark:text-neutral-600;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-600 dark:outline-primary-400;
+  }
+}
+
+@layer components {
+  /* The page column. */
+  .wrap {
+    @apply mx-auto w-full max-w-page px-9 max-md:px-4.5;
+  }
+
+  /* The small uppercase words over a field or a home's area. */
+  .eyebrow {
+    @apply text-label font-bold tracking-label text-neutral-600 uppercase dark:text-neutral-400;
+  }
+
+  /* The header's pill: a heart, the word and how many homes are on the shortlist. */
+  .shortlist-pill {
+    @apply card inline-flex items-center gap-2 rounded-pill border-control px-3.5 py-2 font-semibold;
+    & .count {
+      @apply rounded-pill bg-primary-600 px-2 py-px text-caption text-white not-italic dark:bg-primary-400;
+    }
+  }
+
+  /* A filter chip of the results, a link to the search with that filter added or taken off. One that is on shows
+     its edge in ink and a cross. */
+  .chip {
+    @apply card rounded-pill border-control px-3.5 py-2 text-small font-semibold;
+    &[data-on] {
+      @apply border-neutral-850 dark:border-neutral-100;
+    }
+  }
+
+  /* A small button: Save, Ask, and the shortlist's own. */
+  .btn {
+    @apply card inline-flex cursor-pointer items-center gap-1 rounded-control border-control px-3 py-2 text-caption font-bold text-neutral-850 dark:text-neutral-100;
+    &.on {
+      @apply border-primary-600 bg-primary-600 text-white dark:border-primary-400 dark:bg-primary-400;
+    }
+    &.ink {
+      @apply border-neutral-850 dark:border-neutral-100;
+    }
+  }
+
+  /* The brick button that sends a form. */
+  .btn-primary {
+    @apply cursor-pointer rounded-control border-0 bg-primary-600 font-extrabold text-white dark:bg-primary-400;
+  }
+
+  /* A field of the enquiry. */
+  .input {
+    @apply w-full rounded-control border-control border-neutral-200 bg-neutral-50 p-2.5 text-nav font-medium text-neutral-850 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100;
+    &[aria-invalid="true"] {
+      @apply border-primary-600 dark:border-primary-400;
+    }
+  }
+
+  /* The heart on a home's photo. */
+  .heart {
+    @apply absolute top-3 right-3 z-10 grid size-heart cursor-pointer place-items-center rounded-pill border-0 bg-white/92 text-heart text-primary-600 dark:text-primary-400;
+    &.on {
+      @apply bg-primary-600 text-white dark:bg-primary-400;
+    }
+  }
+
+  /* The hero's photo is shaded from the left, so its white words read over any part of it. */
+  .hero-shade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(31 18 12 / 0.72), rgb(31 18 12 / 0.1) 70%);
+  }
+
+  /* The drawn map's pins: a rent on a pill. Saved homes are brick; the home being asked about is ink. */
+  .pin {
+    & rect {
+      @apply fill-white stroke-neutral-850 dark:fill-neutral-900 dark:stroke-neutral-100;
+    }
+    & text {
+      @apply fill-neutral-850 text-caption font-extrabold dark:fill-neutral-100;
+    }
+    &.saved rect {
+      @apply fill-primary-600 stroke-primary-600 dark:fill-primary-400 dark:stroke-primary-400;
+    }
+    &.saved text {
+      @apply fill-white;
+    }
+    &.active rect {
+      @apply fill-neutral-850 dark:fill-neutral-100;
+    }
+    &.active text {
+      @apply fill-neutral-50 dark:fill-neutral-950;
+    }
+  }
+}
+
+/* Motion. Only transform and opacity move, so it stays on the compositor. Under prefers-reduced-motion everything
+   is still, and a browser without scroll timelines simply shows the page. */
+
+/* Page changes: the browser's cross-document view transition. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+@layer components {
+  ::view-transition-old(root) { animation: 260ms cubic-bezier(0.4, 0, 1, 1) both vt-out; }
+  ::view-transition-new(root) { animation: 420ms cubic-bezier(0, 0, 0.2, 1) 80ms both vt-in; }
+  ::view-transition-group(*) { animation-duration: 520ms; animation-timing-function: var(--ease-glide); }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+
+  /* The hero's first moment: its words rise one line after another. */
+  .rise { animation: rise 0.9s var(--ease-glide) both; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+
+  /* Scroll-driven: cards reveal with `translate` and `scale`, so a card's hover `transform` still applies. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+  @keyframes reveal { from { opacity: 0; translate: 0 70px; scale: 0.97; } }
+
+  /* Hover: a card lifts and its photo leans in; a button rises a little. */
+  .lift-card { transition: transform 0.45s var(--ease-glide), box-shadow 0.45s; }
+  .lift-card .pic img { transition: transform 0.9s var(--ease-glide); }
+  .lift-card:hover { transform: translateY(-8px); }
+  .lift-card:hover .pic img { transform: scale(1.07); }
+  .button { transition: transform 0.25s var(--ease-glide), background-color 0.25s; }
+  .button:hover { transform: translateY(-2px); }
+
+  /* Keyring's signature: the rents drop onto the drawn map as pins, one after another. */
+  .pin {
+    animation: pin-drop 0.7s var(--ease-drop) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  @keyframes pin-drop { from { transform: translateY(-40px) scale(0.6); opacity: 0; } }
+
+  /* Still: reduced motion, and the stills a screen capture renders with `html.still`. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
+}
