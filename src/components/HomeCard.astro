@@ -1,7 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import Heart from "./Heart.astro";
-import { cardFacts, money, photoSrc, type Home } from "../lib/search.ts";
+import { cardFacts, money, type Home } from "../lib/search.ts";
 
 interface Props {
 	home: Home;
@@ -16,7 +17,7 @@ const where = `${home.data.title}, ${area.data.name}`;
 
 <article id={`home-${home.id}`} class="card lift-card reveal relative overflow-hidden rounded-card">
 	<div class="pic relative aspect-4/3 overflow-hidden">
-		<img class="block size-full object-cover" src={photoSrc(photo.data.src, 900)} width="900" height="675" loading="lazy" alt={photo.data.alt} />
+		<Image class="block size-full object-cover" src={photo.data.src} width={900} height={675} widths={[450, 900]} sizes="(max-width: 760px) 100vw, 390px" loading="lazy" alt={photo.data.alt} />
 		{home.data.badge && <span class="absolute top-3 left-3 rounded-pill bg-secondary-600 px-2.5 py-1 text-label font-extrabold text-white dark:bg-secondary-400 dark:text-neutral-950">{home.data.badge}</span>}
 		<Heart home={home.id} title={home.data.title} saved={saved} look="photo" fragment={`home-${home.id}`} />
 	</div>

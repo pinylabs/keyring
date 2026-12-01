@@ -1,8 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import EnquiryForm from "./EnquiryForm.astro";
 import Heart from "./Heart.astro";
-import { money, photoSrc, resultFacts, type Home } from "../lib/search.ts";
+import { money, resultFacts, type Home } from "../lib/search.ts";
 
 interface Props {
 	home: Home;
@@ -23,7 +24,7 @@ const anchor = `home-${home.id}`;
 
 <article id={anchor} class:list={["card reveal grid scroll-mt-4 grid-cols-result gap-4 overflow-hidden rounded-tile max-md:grid-cols-result-sm", { "outline-2 outline-primary-600 dark:outline-primary-400": active }]}>
 	<div class="relative">
-		<img class="block size-full min-h-thumb object-cover" src={photoSrc(photo.data.src, 600)} width="600" height="450" loading={eager ? undefined : "lazy"} alt={photo.data.alt} />
+		<Image class="block size-full min-h-thumb object-cover" src={photo.data.src} width={600} height={450} widths={[300, 600]} sizes="(max-width: 760px) 120px, 180px" loading={eager ? "eager" : "lazy"} alt={photo.data.alt} />
 	</div>
 	<div class="py-3.5 pr-4">
 		<p class="eyebrow">{area.data.name}</p>

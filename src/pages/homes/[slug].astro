@@ -1,10 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import DrawnMap from "../../components/DrawnMap.astro";
 import EnquiryForm from "../../components/EnquiryForm.astro";
 import Heart from "../../components/Heart.astro";
-import { kind, money, photoSrc, resultFacts, searchHref, shortDate } from "../../lib/search.ts";
+import { kind, money, resultFacts, searchHref, shortDate } from "../../lib/search.ts";
 import { shortlistOf } from "../../lib/visit.ts";
 
 // One home: its photo, rent and facts, its place on the drawn map, the heart and the enquiry.
@@ -22,7 +23,7 @@ const isSaved = saved.includes(home.id);
 		</p>
 		<div class="grid grid-cols-home items-start gap-10 max-md:grid-cols-1 max-md:gap-6">
 			<div class="card relative overflow-hidden rounded-card">
-				<img class="block aspect-4/3 w-full object-cover" src={photoSrc(photo.data.src, 1200)} width="1200" height="900" alt={photo.data.alt} />
+				<Image class="block aspect-4/3 w-full object-cover" src={photo.data.src} width={1200} height={900} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 690px" loading="eager" alt={photo.data.alt} />
 				{home.data.badge && <span class="absolute top-3 left-3 rounded-pill bg-secondary-600 px-2.5 py-1 text-label font-extrabold text-white dark:bg-secondary-400 dark:text-neutral-950">{home.data.badge}</span>}
 				<Heart home={home.id} title={home.data.title} saved={isSaved} look="photo" />
 			</div>

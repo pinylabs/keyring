@@ -6,13 +6,14 @@ import { features } from "./lib/features.ts";
 // Keyring's words and listings. Everything here is sample content about a made-up city: change it in
 // src/content/ and the pages follow, with no code to touch.
 
-/** A photo, linked from Unsplash and credited in the footer; nothing is downloaded. */
+/** A photo from Unsplash, kept in src/assets/photos and credited in the footer. */
 const photos = defineCollection({
 	loader: file("src/content/photos.json"),
-	schema: z.object({
+	schema: ({ image }) => z.object({
 		/** The photo's place in the footer's credits. */
 		order: z.number(),
-		src: z.string().startsWith("https://images.unsplash.com/"),
+		/** The file, relative to photos.json. */
+		src: image(),
 		alt: z.string(),
 		photographer: z.string(),
 		profile: z.url(),

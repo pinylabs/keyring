@@ -15,7 +15,7 @@ Everything a visitor reads is in `src/content/`, so it changes without touching 
 
 - `homes/`: one Markdown file per home. Its front matter holds the street, area, type, beds, baths, rent, the date it was listed, its features, its photo and where its pin sits on the map; its body is the description.
 - `areas.json`: the four areas, and the part of the drawn map each one fills.
-- `photos.json`: each photo's address on Unsplash and its credit.
+- `photos.json`: each photo's file in `src/assets/photos`, its words for screen readers and its credit.
 - `site.json`: the hero, the headings, how it works, the footer's line and the demo's note.
 
 ## Its look
@@ -37,15 +37,15 @@ On Cloudflare it needs one thing: a KV namespace bound as `SESSION`, which `wran
 
 ## Photos
 
-They are linked from Unsplash and never copied into this repository:
+The site's own copies are in `src/assets/photos`, each at the width its largest place needs, and the pages draw them through Astro's `<Image>` with the widths and sizes of each place. Astro's Cloudflare adapter is set to `imageService: "compile"`: it makes WebP at build time for a prerendered page and needs no image binding on Cloudflare. Every page here renders on the server, so on Cloudflare it serves each copy as it is, from the site's own assets. On your own Cloudflare account, `imageService: "cloudflare-binding"` resizes them for each place with a Cloudflare Images binding; Piny's hosting does not offer that binding today.
 
-- Home: the hero; a home's photo: [Aalo Lens](https://unsplash.com/@aalolens) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/modern-apartment-building-with-balconies-and-greenery-otrBpvmVmNk), not copied.
-- A home's photo, a building with a pool: [Frames For Your Heart](https://unsplash.com/@framesforyourheart) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/white-and-grey-concrete-building-near-swimming-pool-under-clear-sky-during-daytime-2d4lAQAlbDA), not copied.
-- A home's photo, a wooden house: [Aubrey Odom](https://unsplash.com/@octoberroses) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/white-and-brown-wooden-house-near-green-trees-during-daytime-ITzfgP77DTg), not copied.
-- A home's photo, a living room: [Minh Pham](https://unsplash.com/@minhphamdesign) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-large-window-OtXADkUh3-I), not copied.
-- A home's photo, a living room over the water: [Aalo Lens](https://unsplash.com/@aalolens) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/modern-living-room-with-large-window-and-ocean-view-Z30QQmCIppU), not copied.
-- A home's photo, a kitchen: [Raphael (Ajani Kamali Akio)](https://unsplash.com/@akasm) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/modern-kitchen-with-island-and-yellow-bar-stools-ImHGMkJ_Mvg), not copied.
-- A home's photo, a bedroom: [Franco Debartolo](https://unsplash.com/@francotheshooter) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/a-modern-bedroom-with-a-large-window-view-OkUd53qusu8), not copied.
+- Home: the hero; a home's photo: [Aalo Lens](https://unsplash.com/@aalolens) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/modern-apartment-building-with-balconies-and-greenery-otrBpvmVmNk), kept as `src/assets/photos/balconies.jpg`.
+- A home's photo, a building with a pool: [Frames For Your Heart](https://unsplash.com/@framesforyourheart) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/white-and-grey-concrete-building-near-swimming-pool-under-clear-sky-during-daytime-2d4lAQAlbDA), kept as `src/assets/photos/pool-building.jpg`.
+- A home's photo, a wooden house: [Aubrey Odom](https://unsplash.com/@octoberroses) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/white-and-brown-wooden-house-near-green-trees-during-daytime-ITzfgP77DTg), kept as `src/assets/photos/wooden-house.jpg`.
+- A home's photo, a living room: [Minh Pham](https://unsplash.com/@minhphamdesign) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-large-window-OtXADkUh3-I), kept as `src/assets/photos/living-window.jpg`.
+- A home's photo, a living room over the water: [Aalo Lens](https://unsplash.com/@aalolens) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/modern-living-room-with-large-window-and-ocean-view-Z30QQmCIppU), kept as `src/assets/photos/living-ocean.jpg`.
+- A home's photo, a kitchen: [Raphael (Ajani Kamali Akio)](https://unsplash.com/@akasm) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/modern-kitchen-with-island-and-yellow-bar-stools-ImHGMkJ_Mvg), kept as `src/assets/photos/kitchen.jpg`.
+- A home's photo, a bedroom: [Franco Debartolo](https://unsplash.com/@francotheshooter) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/a-modern-bedroom-with-a-large-window-view-OkUd53qusu8), kept as `src/assets/photos/bedroom.jpg`.
 
 ## Licence
 

@@ -168,6 +168,3 @@ export function resultFacts(home: Home): string[] {
 		...(home.data.available ? [`Available ${shortDate(home.data.available)}`] : []),
 	];
 }
-
-/** A photo's address on Unsplash's image service, at a width. */
-export const photoSrc = (src: string, width: number): string => `${src}?w=${width}&q=75&auto=format&fit=crop`;

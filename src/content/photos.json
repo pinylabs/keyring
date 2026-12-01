@@ -2,7 +2,7 @@
   {
     "id": "pool-building",
     "order": 1,
-    "src": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750",
+    "src": "../assets/photos/pool-building.jpg",
     "alt": "A white apartment building beside a pool",
     "photographer": "Frames For Your Heart",
     "profile": "https://unsplash.com/@framesforyourheart",
@@ -11,7 +11,7 @@
   {
     "id": "balconies",
     "order": 2,
-    "src": "https://images.unsplash.com/photo-1775733924031-521cd86c69cc",
+    "src": "../assets/photos/balconies.jpg",
     "alt": "A modern apartment building with balconies and greenery",
     "photographer": "Aalo Lens",
     "profile": "https://unsplash.com/@aalolens",
@@ -20,7 +20,7 @@
   {
     "id": "wooden-house",
     "order": 3,
-    "src": "https://images.unsplash.com/photo-1584738766473-61c083514bf4",
+    "src": "../assets/photos/wooden-house.jpg",
     "alt": "A white and brown wooden house among trees",
     "photographer": "Aubrey Odom",
     "profile": "https://unsplash.com/@octoberroses",
@@ -29,7 +29,7 @@
   {
     "id": "living-window",
     "order": 4,
-    "src": "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92",
+    "src": "../assets/photos/living-window.jpg",
     "alt": "A furnished living room with a large window",
     "photographer": "Minh Pham",
     "profile": "https://unsplash.com/@minhphamdesign",
@@ -38,7 +38,7 @@
   {
     "id": "living-ocean",
     "order": 5,
-    "src": "https://images.unsplash.com/photo-1758448511320-05d7d28f4298",
+    "src": "../assets/photos/living-ocean.jpg",
     "alt": "A living room with a large window over the water",
     "photographer": "Aalo Lens",
     "profile": "https://unsplash.com/@aalolens",
@@ -47,7 +47,7 @@
   {
     "id": "kitchen",
     "order": 6,
-    "src": "https://images.unsplash.com/photo-1759691337957-ebc9ed54dc44",
+    "src": "../assets/photos/kitchen.jpg",
     "alt": "A modern kitchen with an island and yellow stools",
     "photographer": "Raphael (Ajani Kamali Akio)",
     "profile": "https://unsplash.com/@akasm",
@@ -56,7 +56,7 @@
   {
     "id": "bedroom",
     "order": 7,
-    "src": "https://images.unsplash.com/photo-1771287491132-4954b32210d6",
+    "src": "../assets/photos/bedroom.jpg",
     "alt": "A bedroom with a large window",
     "photographer": "Franco Debartolo",
     "profile": "https://unsplash.com/@francotheshooter",
