@@ -2,6 +2,7 @@
 import { getEntry } from "astro:content";
 import Credits from "./Credits.astro";
 import Lockup from "./Lockup.astro";
+import PiniesFaces from "./PiniesFaces.astro";
 
 interface Props {
 	/** The results' footer sits at the end of the list, under the last home. */
@@ -16,13 +17,19 @@ const site = (await getEntry("site", "keyring"))!.data;
 	inList ? (
 		<footer class="mt-2 grid gap-3 border-t border-neutral-200 pt-5 text-caption leading-body text-neutral-600 dark:border-neutral-800 dark:text-neutral-400">
 			<p>{site.footer} <Credits /></p>
-			<p>A Piny template preview. <Lockup /></p>
+			<div class="flex flex-wrap items-end gap-x-3 gap-y-2">
+				<PiniesFaces size={36} id="list-pinies" />
+				<p>A Piny template preview. <Lockup /></p>
+			</div>
 		</footer>
 	) : (
 		<footer class="border-t border-neutral-200 dark:border-neutral-800">
 			<div class="wrap flex flex-wrap justify-between gap-4 pt-6.5 pb-11 text-caption text-neutral-600 dark:text-neutral-400">
 				<p>{site.footer} <Credits /></p>
-				<p>A Piny template preview. <Lockup /></p>
+				<div class="flex flex-wrap items-end gap-x-3 gap-y-2">
+					<PiniesFaces size={36} id="footer-pinies" />
+					<p>A Piny template preview. <Lockup /></p>
+				</div>
 			</div>
 		</footer>
 	)
