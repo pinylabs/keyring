@@ -13,13 +13,14 @@ interface Props {
 
 // A photo of a page that renders on the server. Astro's `compile` image service makes sizes only for a prerendered
 // page, and Piny's server hosting has no image binding, so `<Image>` here would serve the stored file at every width.
-// A photo stored wider than 1,200 pixels therefore keeps a copy 800 pixels wide in `src/assets/photos/800`, under the
-// same name, and `srcset` offers both, so that a phone loads the copy. The first photo of a page loads first.
-const copies = import.meta.glob<ImageMetadata>("../assets/photos/800/*.jpg", { eager: true, import: "default" });
+// Each photo therefore keeps smaller copies under the same name, 400 and 800 pixels wide, in `src/assets/photos/400` and
+// `src/assets/photos/800`, and `srcset` offers them with the stored file, so that a phone or a thumbnail loads a copy
+// near its size. The first photo of a page loads first.
+const copies = import.meta.glob<ImageMetadata>("../assets/photos/*/*.jpg", { eager: true, import: "default" });
 const { src, alt, width, height, sizes, class: className, loading = "lazy" } = Astro.props;
 const name = src.src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/\.[A-Za-z0-9_-]+$/, "");
-const copy = Object.entries(copies).find(([path]) => path.endsWith(`/800/${name}.jpg`))?.[1];
-const srcset = copy ? `${copy.src} ${copy.width}w, ${src.src} ${src.width}w` : undefined;
+const sized = Object.entries(copies).filter(([path]) => path.endsWith(`/${name}.jpg`)).map(([, image]) => image).sort((a, b) => a.width - b.width);
+const srcset = sized.length ? [...sized, src].map(image => `${image.src} ${image.width}w`).join(", ") : undefined;
 ---
 
 <img
