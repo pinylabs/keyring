@@ -2,6 +2,12 @@
 
 A template for a letting agent's website: homes to rent in one city, searched on the server, pinned on a drawn map and kept on a shortlist. Its city, Northport, its four areas and its seventeen homes are made up; they are sample content, and the site says so in its footer.
 
+![Keyring's home page](.piny/preview.webp)
+
+## Demo
+
+Coming: the demo is not live yet. The steps below run the site on your machine.
+
 ## Start it
 
 - **In Piny:** pick it in the Templates tab.
