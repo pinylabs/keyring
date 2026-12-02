@@ -75,7 +75,7 @@
   --color-neutral-950: #17110e;
 
   /* The one face, from Google Fonts, which the layout links. */
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans);
 
   /* Type scale. Each size carries its line height and tracking; `leading-*` and `tracking-*` adjust one use. */
   --text-label: 12px;
