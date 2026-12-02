@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "../components/Photo.astro";
 import { getEntry } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import HomeCard from "../components/HomeCard.astro";
@@ -15,7 +15,7 @@ const newest = homes.slice(0, 3);
 <Layout>
 	<main>
 		<div class="hero-shade relative isolate mx-6 mt-1.5 h-hero overflow-hidden rounded-hero text-white max-md:mx-2.5 max-md:mt-0 max-md:h-auto max-md:pt-15 max-md:pb-5.5">
-			<Image class="absolute inset-0 -z-2 size-full object-cover" src={hero.data.src} width={2000} height={1333} widths={[800, 1200, 1600, 2000]} sizes="100vw" loading="eager" alt={hero.data.alt} />
+			<Photo class="absolute inset-0 -z-2 size-full object-cover" src={hero.data.src} width={2000} height={1333} sizes="100vw" loading="eager" alt={hero.data.alt} />
 			<div class="wrap flex h-full flex-col justify-center">
 				<h1 class="rise max-w-hero-heading text-hero font-extrabold max-md:text-hero-sm">{site.hero.heading}</h1>
 				<p class="rise mt-4 mb-7.5 max-w-hero-lede text-lede opacity-92 max-md:text-field" style="--i:1">{site.hero.lede}</p>

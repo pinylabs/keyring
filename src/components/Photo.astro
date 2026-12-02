@@ -1,0 +1,36 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+	src: ImageMetadata;
+	alt: string;
+	width: number;
+	height: number;
+	sizes: string;
+	class?: string;
+	loading?: "eager" | "lazy";
+}
+
+// A photo of a page that renders on the server. Astro's `compile` image service makes sizes only for a prerendered
+// page, and Piny's server hosting has no image binding, so `<Image>` here would serve the stored file at every width.
+// A photo stored wider than 1,200 pixels therefore keeps a copy 800 pixels wide in `src/assets/photos/800`, under the
+// same name, and `srcset` offers both, so that a phone loads the copy. The first photo of a page loads first.
+const copies = import.meta.glob<ImageMetadata>("../assets/photos/800/*.jpg", { eager: true, import: "default" });
+const { src, alt, width, height, sizes, class: className, loading = "lazy" } = Astro.props;
+const name = src.src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/\.[A-Za-z0-9_-]+$/, "");
+const copy = Object.entries(copies).find(([path]) => path.endsWith(`/800/${name}.jpg`))?.[1];
+const srcset = copy ? `${copy.src} ${copy.width}w, ${src.src} ${src.width}w` : undefined;
+---
+
+<img
+	class={className}
+	src={src.src}
+	srcset={srcset}
+	sizes={srcset ? sizes : undefined}
+	width={width}
+	height={height}
+	alt={alt}
+	loading={loading}
+	decoding={loading === "eager" ? "sync" : "async"}
+	fetchpriority={loading === "eager" ? "high" : undefined}
+/>

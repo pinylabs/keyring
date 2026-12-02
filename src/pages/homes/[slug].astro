@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "../../components/Photo.astro";
 import { getEntry, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import DrawnMap from "../../components/DrawnMap.astro";
@@ -23,7 +23,7 @@ const isSaved = saved.includes(home.id);
 		</p>
 		<div class="grid grid-cols-home items-start gap-10 max-md:grid-cols-1 max-md:gap-6">
 			<div class="card relative overflow-hidden rounded-card">
-				<Image class="block aspect-4/3 w-full object-cover" src={photo.data.src} width={1200} height={900} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, 690px" loading="eager" alt={photo.data.alt} />
+				<Photo class="block aspect-4/3 w-full object-cover" src={photo.data.src} width={1200} height={900} sizes="(max-width: 760px) 100vw, 690px" alt={photo.data.alt} loading="eager" />
 				{home.data.badge && <span class="absolute top-3 left-3 rounded-pill bg-secondary-600 px-2.5 py-1 text-label font-extrabold text-white dark:bg-secondary-400 dark:text-neutral-950">{home.data.badge}</span>}
 				<Heart home={home.id} title={home.data.title} saved={isSaved} look="photo" />
 			</div>
