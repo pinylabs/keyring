@@ -55,4 +55,4 @@ The Astro mark in that line, `src/components/AstroMark.astro`, is `simple-icons:
 
 ## Licence
 
-MIT, in [LICENSE](LICENSE). Made by the Pinies in [Piny Studio](https://piny.studio/home/), on [Astro](https://astro.build/). The Piny Studio mark in `public/brand` is Piny's and isn't covered by this template's MIT licence.
+MIT, in [LICENSE](LICENSE). Made by the Pinies in [Piny Studio](https://piny.studio/), on [Astro](https://astro.build/). The Piny Studio mark in `public/brand` is Piny's and isn't covered by this template's MIT licence.
