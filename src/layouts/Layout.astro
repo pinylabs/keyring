@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
 import { getEntry } from "astro:content";
 import Header from "../components/Header.astro";
@@ -42,6 +43,7 @@ const share = base ? new URL("/share.jpg", base).href : "/share.jpg";
 		{canonical && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<Font cssVariable="--font-plus-jakarta-sans" preload={[{ style: "normal" }]} />
+		<ClientRouter />
 	</head>
 	<body class={bodyClass}>
 		<Header app={app}><slot name="filters" /></Header>

@@ -36,7 +36,7 @@ const frame = look === "result" ? "col-span-full border-t border-neutral-200 p-4
 			</p>
 		</div>
 	) : (
-		<form id={fragment} class:list={[frame, "grid grid-cols-2 gap-2.5 max-md:grid-cols-1"]} method="post" action={actionHref(Astro, String(actions.enquire), fragment)} novalidate>
+		<form id={fragment} class:list={[frame, "grid grid-cols-2 gap-2.5 max-md:grid-cols-1"]} method="post" data-astro-reload action={actionHref(Astro, String(actions.enquire), fragment)} novalidate>
 			<input type="hidden" name="home" value={home} />
 			{look === "page" && <h2 class="col-span-full text-name font-bold">Ask about {title}</h2>}
 			<div>

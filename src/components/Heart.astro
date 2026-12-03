@@ -18,7 +18,7 @@ const { home, title, saved, look, fragment } = Astro.props;
 const label = `Save ${title} to your shortlist`;
 ---
 
-<form method="post" action={actionHref(Astro, String(actions.shortlist), fragment)} class={look === "photo" ? "contents" : undefined}>
+<form method="post" data-astro-reload action={actionHref(Astro, String(actions.shortlist), fragment)} class={look === "photo" ? "contents" : undefined}>
 	<input type="hidden" name="home" value={home} />
 	{
 		look === "photo" ? (
